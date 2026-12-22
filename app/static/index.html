@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twiggy Genie</title>
+<meta name="description" content="Order food by chatting. Diet, allergies and budget are respected every time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143D2E'/%3E%3Cpath d='M16 26V12M16 17c-6 0-8-4-8-8 5 0 8 3 8 8zm0-2c0-5 3-8 8-8 0 5-3 8-8 8z' stroke='%23F6BD16' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<main id="welcome" hidden>
+  <section class="pitch">
+    <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26V12M16 17c-6 0-8-4-8-8 5 0 8 3 8 8zm0-2c0-5 3-8 8-8 0 5-3 8-8 8z"/></svg>Twiggy Genie</p>
+    <h1>Say what you're craving. Nothing is ordered until you say yes.</h1>
+    <p>Genie knows your diet, allergies and budget, and the kitchen rules behind it can't be talked out of them.</p>
+  </section>
+  <form id="auth" class="card" novalidate>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="guest" aria-selected="true">Try it</button>
+      <button type="button" role="tab" data-mode="signup" aria-selected="false">Sign up</button>
+      <button type="button" role="tab" data-mode="login" aria-selected="false">Log in</button>
+    </div>
+    <div id="credentials" hidden>
+      <label>Email <input name="email" type="email" autocomplete="email"></label>
+      <label>Password <input name="password" type="password" minlength="8" autocomplete="current-password"><small id="pwhint">At least 8 characters</small></label>
+    </div>
+    <div id="auth-profile"></div>
+    <p class="error" role="alert"></p>
+    <button class="primary" type="submit">Start ordering</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26V12M16 17c-6 0-8-4-8-8 5 0 8 3 8 8zm0-2c0-5 3-8 8-8 0 5-3 8-8 8z"/></svg>Genie</p>
+    <button id="profile-chip" class="chip" title="Edit your profile"></button>
+    <nav>
+      <button id="connect" class="quiet">Connect AI</button>
+      <button id="logout" class="quiet">Log out</button>
+    </nav>
+  </header>
+
+  <section id="chat" aria-label="Chat with Genie">
+    <div id="log" aria-live="polite"></div>
+    <div id="chips"></div>
+    <form id="composer">
+      <button type="button" id="mic" class="icon" aria-label="Speak your order" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input id="message" autocomplete="off" maxlength="1000" placeholder="Something spicy under ₹300" aria-label="Message">
+      <button type="button" id="speak" class="icon" aria-pressed="false" aria-label="Read replies aloud" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <button id="send" class="primary">Send</button>
+    </form>
+  </section>
+
+  <aside id="cart" aria-label="Your cart">
+    <button id="cart-toggle" aria-expanded="false"></button>
+    <div id="cart-body"></div>
+  </aside>
+</div>
+
+<dialog id="profile-dialog">
+  <form method="dialog" novalidate>
+    <h2>Your profile</h2>
+    <div id="edit-profile"></div>
+    <p class="error" role="alert"></p>
+    <footer><button value="cancel" type="button" class="quiet close">Cancel</button><button class="primary" type="submit">Save</button></footer>
+  </form>
+</dialog>
+
+<dialog id="connect-dialog">
+  <h2>Order from Claude, Cursor or any MCP client</h2>
+  <p>This token acts as you, with your diet and allergies enforced. Creating a new one cancels the old one.</p>
+  <label>MCP endpoint <input readonly id="mcp-url"></label>
+  <label>Bearer token <input readonly id="mcp-token" placeholder="Not created yet"></label>
+  <label>Claude Desktop config <textarea readonly id="mcp-config" rows="9"></textarea></label>
+  <footer><button class="quiet close">Close</button><button class="primary" id="make-token">Create token</button></footer>
+</dialog>
+
+<template id="profile-fields">
+  <div class="row">
+    <label>City <select name="city"><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select></label>
+    <label>Diet <select name="diet"><option value="veg">Vegetarian<option value="jain">Jain<option value="eggetarian">Eggetarian<option value="nonveg">Non-vegetarian</select></label>
+  </div>
+  <fieldset><legend>Allergies</legend><div class="checks"></div></fieldset>
+  <div class="row">
+    <label>Budget per order, ₹ <input name="budget" type="number" min="1" inputmode="numeric" placeholder="Optional"></label>
+    <label>Address <input name="address" maxlength="300" placeholder="City centre" autocomplete="street-address"></label>
+  </div>
+  <button type="button" class="quiet locate">Use my location for delivery times</button>
+</template>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

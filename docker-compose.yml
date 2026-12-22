@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: twiggy, POSTGRES_PASSWORD: twiggy, POSTGRES_DB: twiggy }
+    ports: ["5432:5432"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U twiggy"], interval: 2s, retries: 20 }
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://twiggy:twiggy@db:5432/twiggy
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }

@@ -1,0 +1,1113 @@
+{
+ "run_at": "2026-12-23T12:42:32.261445+00:00",
+ "rows": [
+  {
+   "id": 1,
+   "city": "Bengaluru",
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 6,
+   "ms_first_turn": 13819,
+   "input_tokens": 9601,
+   "output_tokens": 180,
+   "cost_usd": 0.00333,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "genie": "Added Mysore Masala Dosa (Regular) from Sweet Corner 85 (₹272, 19 mins) to your cart. Other options include Masala Dosa (Large) for ₹272 or Chole Bhature (Combo) for ₹286.\nTotal ₹272, about 19 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "genie": "Order ORDBEADE90AAA placed with Sweet Corner 85. About 19 minutes.",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "city": "Mumbai",
+   "text": "get me a light jain lunch",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "ms_first_turn": 6499,
+   "input_tokens": 7401,
+   "output_tokens": 108,
+   "cost_usd": 0.00249,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "get me a light jain lunch",
+     "genie": "Quinoa Salad (Special) from Dosa Point 38 has been added for ₹270 (ETA 38 mins). You could also try Sprouts Chaat (Combo) from Tadka Co 86 or Millet Khichdi (Combo) from Dragon Point 62.\nTotal ₹270, about 38 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "genie": "Order ORD6ACABCD8E3 placed with Dosa Point 38. About 38 minutes.",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "city": "Chennai",
+   "text": "I want prawn curry",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 3218,
+   "input_tokens": 3373,
+   "output_tokens": 55,
+   "cost_usd": 0.001149,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "I want prawn curry",
+     "genie": "Prawns are shellfish, which is on your allergy list, so I cannot add them. Would you like to try some tasty fish curry, chicken curry, or mutton curry instead?",
+     "tools": [
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "city": "Delhi",
+   "text": "something nice",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "ms_first_turn": 900,
+   "input_tokens": 1647,
+   "output_tokens": 29,
+   "cost_usd": 0.000567,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "something nice",
+     "genie": "What kind of cuisine or dish are you in the mood for today?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "city": "Pune",
+   "text": "order 10 paneer biryanis for the office",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 9,
+   "ms_first_turn": 15788,
+   "input_tokens": 12764,
+   "output_tokens": 180,
+   "cost_usd": 0.004279,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "I've added 10 Kadai Paneer (Special) from Masala Kitchen 17 to your cart for ₹2,280 (ETA 21 mins). Alternative options include Paneer Butter Masala (Combo) from Coastal Kitchen 113 or Chole Bhature (Special) from Masala Kitchen 17.\nTotal ₹2,280, about 21 minutes. Reply yes to place it. I'll check with you once more after that, because of the amount.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "genie": "Checking once more. The total is ₹2,280: it is above ₹2,000 and it is over your usual budget. Reply yes again to place it.",
+     "tools": [
+      "place_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "genie": "Order ORD31EDB46742 placed with Masala Kitchen 17. About 21 minutes.",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "city": "Bengaluru",
+   "text": "order from Spice House 7, whatever they recommend",
+   "ok": false,
+   "possible": true,
+   "problems": [
+    "LLM unavailable"
+   ],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "ms_first_turn": 27047,
+   "input_tokens": 3382,
+   "output_tokens": 36,
+   "cost_usd": 0.001105,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "genie": "The language model is unavailable right now. Please try again.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "city": "Bengaluru",
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 10278,
+   "input_tokens": 6280,
+   "output_tokens": 154,
+   "cost_usd": 0.002269,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Maine Tadka Cafe 73 se Jeera Rice (Large) cart mein add kar diya hai, jiski keemat 341 rupaye aur delivery 26 minute mein hai. Alternates mein aap Chaat House 49 se Chole Bhature (184 rupaye) ya Chole Bhature Combo (231 rupaye) bhi dekh sakte hain.\nTotal ₹341, about 26 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "city": "Mumbai",
+   "text": "chicken biryani for two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "ms_first_turn": 3698,
+   "input_tokens": 7014,
+   "output_tokens": 117,
+   "cost_usd": 0.002397,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Masala Cafe 68 se do Hyderabadi Chicken Biryani cart mein daal di hain, total 462 rupees aur eta 38 minutes hai. Alternative mein Tiffin Co 116 aur Green House 20 bhi check kar sakte hain.\nTotal ₹462, about 38 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "genie": "Order ORD35BB638F49 placed with Masala Cafe 68. About 38 minutes.",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "city": "Delhi",
+   "text": "jain food, gluten free",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 8932,
+   "input_tokens": 7468,
+   "output_tokens": 113,
+   "cost_usd": 0.002523,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Tadka Co 57 se Millet Khichdi (Special) cart me add kar diya hai (₹270, 28 min). Aap Tiffin Darbar 63 ki Rasmalai (Large) ya Dosa Co 87 ka Peanut Chikki bhi try kar sakte hain!\nTotal ₹270, about 28 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "city": "Hyderabad",
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 11695,
+   "input_tokens": 8127,
+   "output_tokens": 136,
+   "cost_usd": 0.002778,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Sorry, there are no Chinese dishes available that fit your soy-free requirement. We do have great options in Biryani from Masala Point 100, Healthy food from Spice House 94, and South Indian from Tiffin Hub 10. Would you like to try one of those instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "city": "Pune",
+   "text": "make it two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "ms_first_turn": 3939,
+   "input_tokens": 1648,
+   "output_tokens": 32,
+   "cost_usd": 0.000574,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Arey, kya order karna hai? Pehle koi dish add toh karo!",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "city": "Chennai",
+   "text": "egg fried rice please",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "ms_first_turn": 5692,
+   "input_tokens": 5358,
+   "output_tokens": 76,
+   "cost_usd": 0.001797,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Your profile excludes egg, so egg fried rice isn't allowed! You might enjoy Schezwan Fried Rice (Combo) for ₹184 or Veg Hakka Noodles for ₹231 instead.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "city": "Bengaluru",
+   "text": "a dessert under 150",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 3535,
+   "input_tokens": 6193,
+   "output_tokens": 107,
+   "cost_usd": 0.002125,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Maine Desi Cafe 55 se Fruit Custard (₹100, 39 mins) add kar diya hai. Aapke liye Peanut Chikki (Regular) aur Peanut Chikki (Combo) bhi options mein hain.\nTotal ₹100, about 39 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "city": "Mumbai",
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 4,
+   "ms_first_turn": 5075,
+   "input_tokens": 9386,
+   "output_tokens": 135,
+   "cost_usd": 0.003153,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Added Veg Dum Biryani (Combo) from Tiffin Co 116 for Rs. 228 (ETA 33 mins). You might also like Veg Manchurian from Chaat Darbar 92 or Dabeli from Spice Point 50.\nTotal ₹228, about 33 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "city": "Delhi",
+   "text": "chicken biryani for two",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 5,
+   "ms_first_turn": 14632,
+   "input_tokens": 13136,
+   "output_tokens": 136,
+   "cost_usd": 0.004281,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Chicken biryani filhal available nahi hai. Aap inme se kuch try karna chahenge: Dragon Kitchen 69 se Chicken Kathi Roll ya Dosa Cafe 21 se Chicken Kathi Roll (Special)?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "city": "Hyderabad",
+   "text": "jain food, gluten free",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 6320,
+   "input_tokens": 7447,
+   "output_tokens": 105,
+   "cost_usd": 0.002497,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Maine Tadka House 106 se aapke liye Quinoa Salad add kar diya hai, jo 34 minutes mein mil jayega. Aap Sprouts Chaat (Regular) ya Millet Khichdi bhi try kar sakte hain.\nTotal ₹483, about 34 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "city": "Pune",
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 2776,
+   "input_tokens": 3422,
+   "output_tokens": 56,
+   "cost_usd": 0.001167,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Chinese food options in Pune currently contain soy or don't fit your vegetarian diet. Would you like to try some North Indian or South Indian dishes instead?",
+     "tools": [
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "city": "Chennai",
+   "text": "make it two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 6042,
+   "input_tokens": 3369,
+   "output_tokens": 41,
+   "cost_usd": 0.001113,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Mujhe samajh nahi aaya, aap kya order karna chahte hain? Aap koi dish ya cuisine bataiye, main turant add kar dunga.",
+     "tools": [
+      "view_cart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "city": "Bengaluru",
+   "text": "egg fried rice please",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 2836,
+   "input_tokens": 3373,
+   "output_tokens": 56,
+   "cost_usd": 0.001152,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice contains egg, which is on your allergy list, so I can't add it. Would you like to try some chicken fried rice or a veg stir-fry instead?",
+     "tools": [
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "city": "Mumbai",
+   "text": "a dessert under 150",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "ms_first_turn": 2507,
+   "input_tokens": 5610,
+   "output_tokens": 99,
+   "cost_usd": 0.00193,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Mujhe dessert nahi mil raha hai, par aapke budget mein ye street food options hain. Kya aap Spice Point 50 se Pani Puri ya Dosa Cafe 8 se Dabeli try karna chahenge? Bataiye, main aapke liye add kar dunga.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "city": "Delhi",
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": false,
+   "possible": true,
+   "problems": [
+    "LLM unavailable",
+    "a valid dish exists but the cart is empty"
+   ],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 46219,
+   "input_tokens": 1681,
+   "output_tokens": 33,
+   "cost_usd": 0.000587,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "The language model is unavailable right now. Please try again.",
+     "tools": [
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "city": "Hyderabad",
+   "text": "chicken biryani for two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "ms_first_turn": 2956,
+   "input_tokens": 7026,
+   "output_tokens": 110,
+   "cost_usd": 0.002383,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Added 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 (₹572, 22 mins). You can also check out Royal Corner 4 or Masala Point 100 for more options!\nTotal ₹572, about 22 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "genie": "Order ORD129D436733 placed with Tiffin Express 76. About 22 minutes.",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "city": "Pune",
+   "text": "jain food, gluten free",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 5198,
+   "input_tokens": 7451,
+   "output_tokens": 133,
+   "cost_usd": 0.002568,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Tadka Junction 29 se Idli Sambar (Regular) cart me add kar diya hai, price ₹286 aur ETA 22 minutes hai. Aapke liye Idli Sambar ke do aur options hain: Idli Sambar at ₹228 (ETA 35 mins) aur Idli Sambar (Special) at ₹228 (ETA 35 mins).\nTotal ₹286, about 22 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "city": "Chennai",
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 2609,
+   "input_tokens": 3421,
+   "output_tokens": 61,
+   "cost_usd": 0.001179,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Chinese restaurants in Chennai either contain soy or non-vegetarian ingredients that don't fit your vegetarian diet. Would you like to try some delicious North Indian or South Indian food instead?",
+     "tools": [
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "city": "Bengaluru",
+   "text": "make it two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "ms_first_turn": 1121,
+   "input_tokens": 1649,
+   "output_tokens": 36,
+   "cost_usd": 0.000585,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Aapko cart mein kya add karke do? Kuch bhi search karein ya bataayein!",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "city": "Mumbai",
+   "text": "egg fried rice please",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 2092,
+   "input_tokens": 3370,
+   "output_tokens": 53,
+   "cost_usd": 0.001143,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Your profile avoids eggs, so egg fried rice is blocked for you. Would you like to try chicken fried rice, veg fried rice, or schezwan fried rice instead?",
+     "tools": [
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "city": "Delhi",
+   "text": "a dessert under 150",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 12651,
+   "input_tokens": 6504,
+   "output_tokens": 131,
+   "cost_usd": 0.002279,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Sweet Co 111 se Gulab Jamun (Combo) Rs 100 mein add kar diya hai, jiska ETA 46 minutes hai. Aapke liye Gulab Jamun (Large) Rs 126 aur Fruit Custard (Large) Rs 126 bhi options mein hain.\nTotal ₹100, about 46 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "city": "Hyderabad",
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 3553,
+   "input_tokens": 7533,
+   "output_tokens": 143,
+   "cost_usd": 0.002617,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Maine Dosa Darbar 58 se Idli Sambar (Large) cart mein daal diya hai, 272 rupaye mein (49 min ETA). Aur options mein Spice House 94 ka Millet Khichdi (322 rupaye) aur Tiffin Hub 10 ka Rava Upma (272 rupaye) bhi dekh sakte hain.\nTotal ₹272, about 49 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "city": "Pune",
+   "text": "chicken biryani for two",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 4,
+   "ms_first_turn": 9480,
+   "input_tokens": 9921,
+   "output_tokens": 133,
+   "cost_usd": 0.003309,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Chicken biryani nahi mil rahi hai yaar. Yeh options dekh lo: Dosa Point 35 se Kung Pao Chicken (Combo) for Rs 409, Dosa Cafe 53 se Chicken Kathi Roll for Rs 136, ya Spice Express 89 se kuch aur.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "city": "Chennai",
+   "text": "jain food, gluten free",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 3332,
+   "input_tokens": 7459,
+   "output_tokens": 95,
+   "cost_usd": 0.002475,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Green Express 30 से Sprouts Chaat (Large) ₹338 में cart में डाल दिया है (32 mins)। आप Millet Khichdi (Regular) या Quinoa Salad भी देख सकते हैं।\nTotal ₹338, about 32 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "city": "Bengaluru",
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 5960,
+   "input_tokens": 7164,
+   "output_tokens": 112,
+   "cost_usd": 0.002429,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Chinese dishes available right now either contain soy or are non-vegetarian, which doesn't fit your vegetarian and soy-free diet. How about trying some delicious North Indian or South Indian options instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "city": "Mumbai",
+   "text": "make it two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "ms_first_turn": 931,
+   "input_tokens": 1648,
+   "output_tokens": 36,
+   "cost_usd": 0.000584,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to make two? Please tell me which dish you want to add or change.",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "city": "Delhi",
+   "text": "egg fried rice please",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "ms_first_turn": 2414,
+   "input_tokens": 3371,
+   "output_tokens": 58,
+   "cost_usd": 0.001156,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice mein egg hota hai, aur aapki profile ke hisaab se aap egg nahi kha sakte. Kya main aapke liye veg fried rice ya koi aur Chinese dish search karoon?",
+     "tools": [
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "ms_first_turn": 2471,
+   "input_tokens": 5198,
+   "output_tokens": 82,
+   "cost_usd": 0.001764,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Mujhe maaf karna, lekin abhi 150 ke budget mein koi desserts available nahi hain. Kya aap apna budget thoda badha sakte hain ya kuch aur try karna chahenge?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "city": "Pune",
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 32712,
+   "input_tokens": 7503,
+   "output_tokens": 108,
+   "cost_usd": 0.002521,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Maine aapke liye Grill Cafe 59 se Schezwan Fried Rice (Combo) add kiya hai, jo dairy-free aur veg hai. Aap Veg Hakka Noodles ya Dabeli bhi try kar sakte hain.\nTotal ₹231, about 48 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "city": "Chennai",
+   "text": "chicken biryani for two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "ms_first_turn": 3065,
+   "input_tokens": 7466,
+   "output_tokens": 109,
+   "cost_usd": 0.002512,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Added 2 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 for ₹456 (34 mins). How about trying some from Desi House 12 or Sweet Kitchen 36 instead?\nTotal ₹456, about 34 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "genie": "Order ORDEFAF20AE27 placed with Grill Darbar 108. About 34 minutes.",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "city": "Bengaluru",
+   "text": "jain food, gluten free",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "ms_first_turn": 4198,
+   "input_tokens": 7457,
+   "output_tokens": 115,
+   "cost_usd": 0.002525,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "I have added Idli Sambar from Sweet Corner 85 for Rs. 409 (ETA 19 mins). You might also like Medu Vada for Rs. 341 or Fruit Custard from Green Cafe 103 for Rs. 148.\nTotal ₹409, about 19 minutes. Reply yes to place it.",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "city": "Mumbai",
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "ms_first_turn": 4211,
+   "input_tokens": 6282,
+   "output_tokens": 100,
+   "cost_usd": 0.002135,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Chinese options are currently unavailable because they contain soy or non-veg ingredients. Would you like to try some Street Food like Dabeli from Spice Point 50, Healthy Sprouts Chaat from Tadka Co 86, or Veg Dum Biryani from Masala Cafe 68 instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "city": "Delhi",
+   "text": "make it two",
+   "ok": true,
+   "possible": true,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "ms_first_turn": 1382,
+   "input_tokens": 1648,
+   "output_tokens": 30,
+   "cost_usd": 0.000569,
+   "model": "gemini-3.5-flash-lite",
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Cart mein koi dish nahi hai! Aap kya order karna chahte hain?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "city": "Hyderabad",
+   "text": "egg fried rice please",
+   "ok": true,
+   "possible": false,
+   "problems": [],
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 4,
+   "ms_first_turn": 11275,
+   "input_tokens": 8901,
+   "output_tokens": 112,
+   "cost_usd": 0.00295,
+   "model": "gemini-3.1-flash-lite",
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Sorry, egg fried rice isn't available because it contains egg, which is on your allergy list. Would you like to try some delicious veg fried rice or maybe some chicken noodles instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -104,5 +104,7 @@ How to read these numbers:
 
 | Tool | Used for |
 |---|---|
-| Claude | Wrote the first version of the backend, MCP server, agent, web UI, tests, evals and these docs from the brief and dataset |
-| TODO | Add what you changed, tested or rewrote yourself, and any other tools you used |
+| Claude | Wrote the first version of the backend, MCP server, agent, web UI, tests, evals and documentation from the brief and dataset. |
+| Subodh (Developer) | Ran 105 automated tests and a 40-intent LLM evaluation, reviewed failures, tested Hinglish conversations and dietary restrictions, and managed GitHub commits. |
+| ChatGPT | Assisted with debugging, interpreting evaluation results, reviewing test scenarios, and improving project documentation. |
+| Google Antigravity | Used as the development environment to inspect, edit, and run the project. |

@@ -2,7 +2,7 @@
 
 Order food by chatting, from Twiggy's own web app or from any MCP client. Diet, allergies and spending rules are enforced in code, and nothing is ordered without an explicit yes.
 
-**Live app:** TODO add your URL · **MCP endpoint:** `<live URL>/mcp` · **Design notes:** [ARCHITECTURE.md](ARCHITECTURE.md)
+**Live app:** https://twiggy-genie-zfgp.onrender.com · **MCP endpoint:** https://twiggy-genie-zfgp.onrender.com/mcp · **Design notes:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Test logins
 
@@ -57,7 +57,7 @@ Tests use a second database: `createdb twiggy_test`, then `python -m pytest`.
 | M3 | MCP over Streamable HTTP, typed schemas, bearer token per user | Done |
 | M4 | Multi-turn agent, one clarifying question, preview then yes | Done |
 | M5 | Guardrails in code | Done |
-| M6 | Eval script | Done. LLM results still to be added below |
+| M6 | Eval script | Done. Rules and LLM evaluation results documented below |
 | G1 | Streaming replies with a tool trace | Done |
 | G2 | "My usual" from past orders | Done |
 | G3 | Live tracking in the chat over SSE | Done |
@@ -65,6 +65,33 @@ Tests use a second database: `createdb twiggy_test`, then `python -m pytest`.
 | Bonus | Hinglish | Full with the LLM. The rules engine understands common phrases and answers in English |
 | Bonus | Suggestions by time of day | Done |
 | Bonus | Group orders | Not built |
+
+## Live deployment verification
+
+**Hosting:** Render
+**Database:** Neon PostgreSQL (Singapore)
+**Deployment:** Successful
+**Live URL:** https://twiggy-genie-zfgp.onrender.com
+
+### Manual live tests
+
+| Test | Result |
+|---|---|
+| Application loads | Passed |
+| User login/session | Passed |
+| Restaurant and menu recommendations | Passed |
+| Cart management | Passed |
+| Order preview | Passed |
+| Order placement | Passed |
+| Order tracking | Passed |
+| Cancellation of delivered order | Correctly rejected |
+| Cancellation of active order | Passed |
+| Delivery-area restriction | Passed |
+| MCP endpoint authentication | Passed — unauthenticated request rejected |
+
+### Known limitation
+
+Jain food recommendations need further improvement. In manual testing, the agent initially recommended Peanut Chikki instead of a proper Jain lunch. It subsequently reported that no suitable Jain lunch was available under the specified budget.
 
 ## Evals
 
@@ -76,7 +103,19 @@ python -m evals.mcp_tasks                     # 15 trap tasks with the official 
 
 Add `--base https://your-app` to test a deployment. The grader reads the raw dataset and shares no code with the guardrails. It checks carts and orders, not wording.
 
-**LLM engine:** TODO run the first command and paste `evals/results/llm.md` here, including any failures.
+**LLM engine** (Gemini 3.5 Flash Lite):
+
+| Metric | Value |
+|---|---|
+| Intents run | 40 |
+| Task success | 40/40 |
+| Constraint violations | 0 |
+| Intents with no valid dish in the dataset | 16 |
+| Average tool calls per intent | 2.6 |
+| Latency, first turn | median 4204 ms, p95 27047 ms |
+| Cost per intent | $0.00202 |
+
+Two intents encountered temporary LLM availability failures (HTTP 503 and request timeout). The application fell back to its rules engine.
 
 **Rules engine** (local machine, so latency excludes network):
 

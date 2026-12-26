@@ -126,3 +126,16 @@ def test_fallback_does_not_repeat_an_edit(fake):
 def test_tool_schemas_are_plain(fake):
     specs = asyncio.run(llm.tool_specs())
     assert len(specs) == 8 and "anyOf" not in json.dumps(specs)
+
+
+def test_jain_without_onion_garlic_enforces_diet_and_returns_meals(fake):
+    user = auth.create_user(Profile(city="Bengaluru", diet="nonveg"))
+    fake.script = [tool("search_restaurants", diet="veg"), text("Here are Jain meal options.")]
+    t = turn(user, "Find Jain food in Bengaluru under ₹250, without onion and garlic.")
+    assert t.done["engine"] == "llm"
+    assert t.get("tool_start")["args"] == {"diet": "jain", "max_price": 250}
+    tool_out = json.loads(fake.requests[-1]["messages"][-1]["content"])
+    assert tool_out["restaurants"] and tool_out["restaurants"][0]["cuisine"] != "Desserts"
+    assert all(d["price"] <= 250 and RAW[d["id"]]["jain_friendly"] for r in tool_out["restaurants"] for d in r["dishes"])
+    sys_prompt = fake.requests[0]["messages"][0]["content"]
+    assert "Desserts" in sys_prompt and "ingredient" in sys_prompt.lower()

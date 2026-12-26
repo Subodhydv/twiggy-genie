@@ -18,7 +18,9 @@ special recommend recommended suggest whatever they show find bring send now tod
 kids family that this which one ones plate plates portion portions x here there really very just let lets go time craving feel feeling mood free
 kuch khana khane chahiye mujhe mera hai hain ho karo kar do dena de dedo mangwa mangao mangwao ka ki ke ko se wala wali aur bhi accha acha achha badhiya
 swap replace change instead make rs rupees price cheap cheaper cheapest under arrives arrive delivered veg vegetarian non nonveg spicy spice hot teekha tikha mild
-less more not too bit little extra i'm im allergic allergy hi hello hey so ok okay yes no without""".split())
+less more not too bit little extra i'm im allergic allergy hi hello hey so ok okay yes no without
+onion onions garlic pyaaz pyaz lahsun lehsun jain
+bengaluru bangalore blr mumbai bombay delhi chennai madras hyderabad pune""".split())
 _SPICY = re.compile(r"\b(?:spicy|hot|teekha|tikha|spicier)\b")
 _MILD = re.compile(r"\b(?:mild|milder|less spicy|not (?:too |very )?spicy|kam teekha|kam tikha|non spicy|bland)\b")
 _NUM = r"(\d{1,3}|" + "|".join(NUMBERS) + r")"
@@ -191,7 +193,8 @@ class RulesAgent:
         quantity, rest = (1, t) if place else _quantity(t)
         cuisine = next((v for k, v in _CUISINE_WORDS.items() if re.search(rf"\b{k}\b", rest)), None)
         spice = {"max_spice": 2} if _MILD.search(rest) else {"min_spice": 4} if _SPICY.search(rest) else {}
-        words = [w for w in tokens(re.sub("|".join(rf"\b{k}\b" for k in _CUISINE_WORDS), " ", rest)) if w not in _FILLER and not w.isdigit()]
+        cleaned = re.sub(r"\bnew\s+delhi\b", " ", rest)
+        words = [w for w in tokens(re.sub("|".join(rf"\b{k}\b" for k in _CUISINE_WORDS), " ", cleaned)) if w not in _FILLER and not w.isdigit()]
         filters = dict(spice)
         if cuisine:
             filters["cuisine"] = cuisine

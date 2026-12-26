@@ -82,6 +82,34 @@ def test_search_total_matches_dataset(user):
     assert r["total_dishes"] == want
 
 
+def test_jain_open_search_ranks_meals_before_desserts_and_keeps_explicit_dessert_search(user):
+    c = user(diet="jain", city="Bengaluru")
+    r = c.get("/api/restaurants", params={"max_price": 250, "limit": 5}).json()
+    want_total = sum(
+        d["veg_type"] == "veg" and d["jain_friendly"] and d["price"] <= 250
+        and RESTAURANTS[d["restaurant_id"]]["city"] == "Bengaluru"
+        and RESTAURANTS[d["restaurant_id"]]["is_open"]
+        for d in DISHES
+    )
+    assert r["total_dishes"] == want_total
+    assert r["restaurants"] and r["restaurants"][0]["cuisine"] != "Desserts"
+    cuisines = [rest["cuisine"] for rest in r["restaurants"]]
+    seen_dessert = False
+    for cuisine in cuisines:
+        if cuisine == "Desserts":
+            seen_dessert = True
+        else:
+            assert not seen_dessert
+    for rest in r["restaurants"]:
+        for d in rest["dishes"]:
+            assert d["veg_type"] == "veg" and d["jain_friendly"] and d["price"] <= 250
+
+    explicit_q = c.get("/api/restaurants", params={"q": "dessert", "max_price": 250, "limit": 5}).json()
+    assert explicit_q["restaurants"] and all(rest["cuisine"] == "Desserts" for rest in explicit_q["restaurants"])
+    explicit_c = c.get("/api/restaurants", params={"cuisine": "Desserts", "max_price": 250, "limit": 5}).json()
+    assert explicit_c["restaurants"] and all(rest["cuisine"] == "Desserts" for rest in explicit_c["restaurants"])
+
+
 def test_closed_restaurant(user):
     c, d = user(), dish(open_=False)
     assert code(add(c, d)) == "RESTAURANT_CLOSED"

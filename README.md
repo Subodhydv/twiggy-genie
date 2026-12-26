@@ -93,6 +93,14 @@ Tests use a second database: `createdb twiggy_test`, then `python -m pytest`.
 
 Jain food recommendations need further improvement. In manual testing, the agent initially recommended Peanut Chikki instead of a proper Jain lunch. It subsequently reported that no suitable Jain lunch was available under the specified budget.
 
+### Day 5: Jain recommendation improvement
+
+- **Main meals prioritized over desserts:** In general food searches (when no specific dish query or cuisine is requested), main-meal restaurants are ranked ahead of `Desserts` while preserving explicit dessert searches and total result counts.
+- **Diet and budget enforcement:** Jain dietary (`veg_type == "veg"` and `jain_friendly`) and budget restrictions remain strictly enforced in search and cart/order guardrails.
+- **Onion/garlic and city wording in chat:** Chat query handling recognizes city names and onion/garlic variations (`onion`, `onions`, `garlic`, `pyaaz`, `pyaz`, `lahsun`, `lehsun`) so they are not treated as unknown dish names, and the LLM prompt avoids passing negated ingredients as search keywords.
+- **Dataset limitation:** Menus track `veg_type`, `jain_friendly`, and the seven standard allergens rather than full ingredient lists, so ingredient-level verification beyond those fields is limited by the available dataset.
+- **Verification:** The complete `pytest` suite passed (`109 passed`).
+
 ## Evals
 
 ```bash

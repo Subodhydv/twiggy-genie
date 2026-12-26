@@ -103,7 +103,11 @@ def search(user: dict, query: str = "", cuisine: str | None = None, diet: str | 
         matches.setdefault(d["restaurant_id"], []).append(dish_view(d, km[d["restaurant_id"]], []))
 
     key = _SORTS[sort]
-    ranked = sorted(matches.items(), key=lambda kv: (min(map(key, kv[1])), kv[0]))
+    meal_first = not wanted and cuisine is None
+    ranked = sorted(
+        matches.items(),
+        key=lambda kv: (meal_first and by_id[kv[0]]["cuisine"] == "Desserts", min(map(key, kv[1])), kv[0]),
+    )
     applied = {k: v for k, v in dict(
         city=user["city"], diet=policy.diet, exclude_allergens=list(policy.allergens), query=query, cuisine=cuisine,
         min_price=min_price, max_price=max_price, min_rating=min_rating, max_eta_minutes=max_eta_minutes,

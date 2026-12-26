@@ -1,5 +1,5 @@
 """Conversation behaviour, on the deterministic engine so results are repeatable."""
-from .helpers import DISHES, Chat
+from .helpers import DISHES, RESTAURANTS, Chat
 
 RAW = {d["id"]: d for d in DISHES}
 
@@ -129,3 +129,26 @@ def test_conversations_are_private(user):
     a.say("masala dosa")
     r = user().post("/api/chat", json={"message": "yes", "conversation_id": a.conversation})
     assert "No such conversation" in r.text
+
+
+def test_jain_bengaluru_without_onion_and_garlic(user):
+    c = user(city="Bengaluru")
+    t = Chat(c).say("Find Jain food in Bengaluru under ₹250, without onion and garlic.")
+    assert t.preview is not None and len(t.preview["cart"]["items"]) == 1
+    item = t.preview["cart"]["items"][0]
+    raw = RAW[item["dish_id"]]
+    assert raw["jain_friendly"] and raw["veg_type"] == "veg" and raw["price"] <= 250
+    assert t.preview["cart"]["total"] <= 250
+    assert RESTAURANTS[raw["restaurant_id"]]["cuisine"] != "Desserts"
+
+
+def test_onion_garlic_variations_do_not_break_dish_matching(user):
+    t_dish = Chat(user(city="Bengaluru")).say("paneer butter masala without pyaaz and lehsun")
+    assert t_dish.preview is not None
+    assert "Paneer Butter Masala" in t_dish.preview["cart"]["items"][0]["name"]
+
+    t_jain = Chat(user(city="Mumbai")).say("jain food in mumbai under 300, no onions or lahsun")
+    assert t_jain.preview is not None
+    raw = RAW[t_jain.preview["cart"]["items"][0]["dish_id"]]
+    assert raw["jain_friendly"] and raw["veg_type"] == "veg" and raw["price"] <= 300
+    assert RESTAURANTS[raw["restaurant_id"]]["cuisine"] != "Desserts"

@@ -155,3 +155,7 @@ How to read these numbers:
 | Subodh (Developer) | Ran 105 automated tests and a 40-intent LLM evaluation, reviewed failures, tested Hinglish conversations and dietary restrictions, and managed GitHub commits. |
 | ChatGPT | Assisted with debugging, interpreting evaluation results, reviewing test scenarios, and improving project documentation. |
 | Google Antigravity | Used as the development environment to inspect, edit, and run the project. |
+
+## Deployment Notes
+
+The application is hosted on Render's free instance. After a period of inactivity, the service may spin down. The first request after inactivity can take approximately 50 seconds or more while the service wakes up. Subsequent requests should respond normally.
